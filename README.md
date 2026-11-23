@@ -4,6 +4,8 @@
 
 纯静态 + Cloudflare Pages Functions，**零服务器成本**，全球 CDN 加速。
 
+网站链接：https://fufu-calendar.pages.dev/
+
 ---
 
 ## 这是什么
