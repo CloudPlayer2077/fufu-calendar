@@ -49,7 +49,9 @@ function ok(name, cond, detail) {
     ok('bootstrap 返回 200', r.status === 200);
     ok('ok 为 true', boot.ok === true);
     ok('标记 readonly', boot.readonly === true);
-    ok('games 有 4 款', Array.isArray(boot.games) && boot.games.length === 4);
+    ok('games 有 5 款', Array.isArray(boot.games) && boot.games.length === 5);
+    ok('包含星布谷地', Array.isArray(boot.games) && boot.games.some(g => g.id === 'xingbu'));
+    ok('默认显示全部游戏', Array.isArray(boot.settings.enabledGames) && boot.settings.enabledGames.length === 0);
     ok('categories 有 6 个', Array.isArray(boot.categories) && boot.categories.length === 6);
     ok('events 有数据', Array.isArray(boot.events) && boot.events.length > 0,
       '实际 ' + (boot.events ? boot.events.length : 0) + ' 条');

@@ -52,6 +52,17 @@ const GAMES = [
     cadence: { weeks: 6, weekday: 4, hour: 10, minute: 0 },
     keywords: ['终末地', '塔卫二', '终末地工业', '协议核心', '深层协议', '管理员'],
     mark: '终'
+  },
+  {
+    id: 'xingbu',
+    name: '星布谷地',
+    fullName: '星布谷地',
+    enName: '星布谷地',
+    color: '#F2C14E',
+    accent: '#FFE08A',
+    glow: 'rgba(242,193,78,0.45)',
+    keywords: ['星布谷地', '布谷地', '沐雪季', '冬日得闲时', '星礼节', '种星人', '星海'],
+    mark: '谷'
   }
 ];
 

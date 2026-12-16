@@ -59,8 +59,17 @@ fs.mkdirSync(SRC, { recursive: true });
 const n = copyDir(webSrc, path.join(SRC, 'web'));
 log('复制 web/ → _source/web (' + n + ' 个文件)');
 
-fs.copyFileSync(dbSrc, path.join(SRC, 'db.json'));
-log('复制 db.json (' + (fs.statSync(dbSrc).size / 1024).toFixed(1) + ' KB)');
+// db.json 里带有用户的 AI 配置（含 apiKey），_source 会被提交到公开仓库，
+// 所以这里先脱敏再写入：只保留活动与展示/筛选需要的设置。
+const rawDb = JSON.parse(fs.readFileSync(dbSrc, 'utf8'));
+const safeSettings = {
+  defaultReminders: (rawDb.settings && rawDb.settings.defaultReminders) || [],
+  enabledGames: (rawDb.settings && rawDb.settings.enabledGames) || [],
+  theme: (rawDb.settings && rawDb.settings.theme) || 'ocean'
+};
+const safeDb = { version: rawDb.version || 1, events: rawDb.events || [], settings: safeSettings };
+fs.writeFileSync(path.join(SRC, 'db.json'), JSON.stringify(safeDb, null, 2), 'utf8');
+log('写入脱敏后的 db.json (' + (fs.statSync(path.join(SRC, 'db.json')).size / 1024).toFixed(1) + ' KB)');
 
 fs.copyFileSync(gamesSrc, path.join(SRC, 'games.cjs'));
 log('复制 games.cjs');
